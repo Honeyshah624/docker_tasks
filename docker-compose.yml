@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  container1:
+    image: alpine
+    container_name: container1
+    privileged: true
+    command: >
+      sh -c "apk add --no-cache iputils iptables &&
+             sh /firewall.sh &&
+             sleep infinity"
+    volumes:
+      - ./container1/firewall.sh:/firewall.sh
+    networks:
+      ring-net:
+        ipv4_address: 172.20.0.2
+
+  container2:
+    image: alpine
+    container_name: container2
+    privileged: true
+    command: >
+      sh -c "apk add --no-cache iputils iptables &&
+             sh /firewall.sh &&
+             sleep infinity"
+    volumes:
+      - ./container2/firewall.sh:/firewall.sh
+    networks:
+      ring-net:
+        ipv4_address: 172.20.0.3
+
+  container3:
+    image: alpine
+    container_name: container3
+    privileged: true
+    command: >
+      sh -c "apk add --no-cache iputils iptables &&
+             sh /firewall.sh &&
+             sleep infinity"
+    volumes:
+      - ./container3/firewall.sh:/firewall.sh
+    networks:
+      ring-net:
+        ipv4_address: 172.20.0.4
+
+networks:
+  ring-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
